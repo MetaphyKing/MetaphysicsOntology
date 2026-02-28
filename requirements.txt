@@ -1,0 +1,16 @@
+# MetaphysicsOntology - Requirements
+# Zero external dependencies! Pure Python standard library only.
+#
+# Standard library modules used:
+#   argparse  - CLI interface
+#   json      - Data serialization
+#   math      - Alignment calculations
+#   sqlite3   - Database persistence
+#   datetime  - Timestamps
+#   pathlib   - Cross-platform file paths
+#   typing    - Type hints
+#
+# Python version: 3.8+
+#
+# Optional (for development/testing):
+# pytest>=7.0.0

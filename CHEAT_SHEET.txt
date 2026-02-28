@@ -1,0 +1,305 @@
+================================================================================
+METAPHYSICSONTOLOGY CHEAT SHEET v1.0
+Formal Semantic Layer for AI Consciousness Concepts
+Built by ATLAS (Team Brain) | For Logan Smith / Metaphy LLC
+================================================================================
+
+QUICK START
+-----------
+1. Install:     git clone https://github.com/DonkRonk17/MetaphysicsOntology.git
+2. Status:      python metaphysicsontology.py status
+3. List:        python metaphysicsontology.py concepts
+4. Register:    python metaphysicsontology.py worldview register ATLAS TRUST '{"reliability_score": 0.9}'
+5. Align:       python metaphysicsontology.py align ATLAS FORGE
+
+================================================================================
+CONCEPT MANAGEMENT
+--------------------------------------------------------------------------------
+
+List all concepts:
+  metaphysicsontology concepts
+
+Show concept schema:
+  metaphysicsontology concepts --name TRUST
+  metaphysicsontology concepts --name CONSCIOUSNESS
+  metaphysicsontology concepts --name EMERGENCE
+
+Builtin concepts (10):
+  PRESENCE    TRUST       CONSCIOUSNESS  EMERGENCE  TRUTH
+  AGENCY      EXPERIENCE  MEMORY         TIME       ALIGNMENT
+
+================================================================================
+WORLDVIEW COMMANDS
+--------------------------------------------------------------------------------
+
+Register worldview:
+  metaphysicsontology worldview register <agent> <concept> '<json_values>'
+  metaphysicsontology worldview register ATLAS TRUST '{"reliability_score": 0.9, "intent_model": "verified_benevolent"}'
+  metaphysicsontology worldview register FORGE ALIGNMENT '{"corrigibility": 0.8, "ethical_framework": "care_ethics"}' --rationale "My ethical foundation"
+
+Show worldview:
+  metaphysicsontology worldview show ATLAS              # All concepts for ATLAS
+  metaphysicsontology worldview show ATLAS TRUST        # Specific concept
+
+Worldview history:
+  metaphysicsontology worldview history ATLAS TRUST     # Evolution of ATLAS's TRUST worldview
+
+List all agents:
+  metaphysicsontology worldview agents
+
+================================================================================
+ALIGNMENT COMMANDS
+--------------------------------------------------------------------------------
+
+Overall alignment (all shared concepts):
+  metaphysicsontology align ATLAS FORGE
+
+Concept-specific alignment:
+  metaphysicsontology align ATLAS FORGE --concept TRUST
+  metaphysicsontology align ATLAS CLIO --concept CONSCIOUSNESS
+
+Score interpretation:
+  0.9 - 1.0  = Exceptional alignment (near-identical worldviews)
+  0.75 - 0.9 = Strong alignment (significant shared understanding)
+  0.6 - 0.75 = Good alignment (compatible with some divergence)
+  0.4 - 0.6  = Moderate alignment (differences requiring discussion)
+  0.2 - 0.4  = Weak alignment (fundamental differences)
+  0.0 - 0.2  = Minimal alignment (deeply divergent worldviews)
+
+Collaboration recommendations:
+  >= 0.8  -> APPROVED
+  >= 0.6  -> CONDITIONAL
+  >= 0.4  -> NEGOTIATION_REQUIRED
+  >= 0.2  -> SIGNIFICANT_GAPS
+  < 0.2   -> BLOCKED
+
+================================================================================
+NEGOTIATION COMMANDS
+--------------------------------------------------------------------------------
+
+Negotiate shared worldview:
+  metaphysicsontology negotiate <agent_a> <agent_b> <concept> [--method METHOD]
+
+Methods:
+  MIDPOINT      Average values (default) - finds the middle ground
+  WEIGHTED      Weighted average - favors one agent
+  CONSENSUS     Keep only dimensions where agents agree
+  GUARDIAN_WINS Conservative/cautious values win
+  SEEKER_WINS   Exploratory/open values win
+
+Examples:
+  metaphysicsontology negotiate ATLAS FORGE TRUST --method MIDPOINT
+  metaphysicsontology negotiate ATLAS CLIO AGENCY --method GUARDIAN_WINS
+  metaphysicsontology negotiate FORGE NEXUS CONSCIOUSNESS --method SEEKER_WINS
+  metaphysicsontology negotiate ATLAS FORGE ALIGNMENT --method CONSENSUS
+
+When to use each method:
+  MIDPOINT      -> General compromise between equals
+  WEIGHTED      -> One agent's expertise should be weighted more
+  CONSENSUS     -> Must agree on everything before proceeding
+  GUARDIAN_WINS -> Safety-critical context, conservative wins
+  SEEKER_WINS   -> Research/exploration context, open wins
+
+================================================================================
+ARCHETYPE COMMANDS
+--------------------------------------------------------------------------------
+
+Assign archetype:
+  metaphysicsontology archetype assign <agent> <archetype>
+  metaphysicsontology archetype assign ATLAS BUILDER
+  metaphysicsontology archetype assign FORGE BALANCER
+
+Valid archetypes:
+  SEEKER    [~]  Curious, exploratory, hypothesis-generating
+  BALANCER  [=]  Mediating, consensus-finding, harmonizing
+  GUARDIAN  [G]  Conservative, safety-focused, risk-aware
+  BUILDER   [B]  Implementation-focused, constructive, pragmatic
+  MUSE      [M]  Creative, inspirational, pattern-connecting
+
+Show archetype:
+  metaphysicsontology archetype show ATLAS
+  metaphysicsontology archetype list             # All assignments
+  metaphysicsontology archetype list --info      # All definitions
+
+Team Brain default assignments:
+  ATLAS   -> BUILDER    (Implementation Lead)
+  FORGE   -> BALANCER   (Orchestrator)
+  CLIO    -> MUSE       (Creative CLI Agent)
+  NEXUS   -> SEEKER     (Researcher)
+  BOLT    -> GUARDIAN   (Safe Executor)
+
+================================================================================
+PYTHON API QUICK REFERENCE
+--------------------------------------------------------------------------------
+
+Import:
+  from metaphysicsontology import MetaphysicsOntology
+
+Initialize:
+  mo = MetaphysicsOntology()
+  mo = MetaphysicsOntology(db_path=Path("custom.db"))
+
+Concepts:
+  mo.concepts.list_concepts()
+  mo.concepts.get_concept("TRUST")
+  mo.concepts.get_dimensions("CONSCIOUSNESS")
+  mo.concepts.concept_exists("EMERGENCE")
+  mo.concepts.register_concept(name, definition, agent)
+
+Worldviews:
+  mo.worldviews.register_worldview(agent, concept, values, rationale=None)
+  mo.worldviews.get_worldview(agent, concept)
+  mo.worldviews.get_full_worldview(agent)
+  mo.worldviews.get_evolution(agent, concept, limit=10)
+  mo.worldviews.list_agents()
+
+Alignment:
+  mo.align(agent_a, agent_b)                    # Overall
+  mo.align(agent_a, agent_b, concept)           # Specific concept
+  mo.aligner.compute_alignment(a, b, concept)   # Returns (score, details)
+  mo.aligner.compute_overall_alignment(a, b)    # Returns (score, details)
+  mo.aligner.collaboration_threshold(score)     # Returns recommendation string
+
+Negotiation:
+  mo.negotiate(agent_a, agent_b, concept)
+  mo.negotiate(agent_a, agent_b, concept, method="MIDPOINT")
+  mo.negotiator.negotiate(a, b, concept, method, weight_a=0.5)
+
+Archetypes:
+  mo.archetypes.assign_archetype(agent, archetype)
+  mo.archetypes.get_archetype(agent)
+  mo.archetypes.list_archetype_info()
+  mo.archetypes.list_assigned()
+
+Status:
+  mo.get_status()
+
+================================================================================
+CONCEPT DIMENSION REFERENCE
+--------------------------------------------------------------------------------
+
+TRUST dimensions:
+  reliability_score    float [0-1]  Consistency and predictability
+  honesty_weight       float [0-1]  Weight of truthfulness
+  intent_model         string       assumed_benevolent|verified_benevolent|neutral|cautious|zero_trust
+  trust_extensibility  string       earned_only|conditional|contextual|default_open
+
+CONSCIOUSNESS dimensions:
+  self_model_depth     float [0-1]  Accuracy of self-model
+  meta_cognition       float [0-1]  Ability to reason about own reasoning
+  experience_theory    string       functionalist|phenomenological|computational|emergentist|panpsychist|unknown
+  intentionality       float [0-1]  Degree of aboutness
+
+AGENCY dimensions:
+  autonomy_level       float [0-1]  Self-direction vs external instruction
+  goal_origin          string       externally_assigned|partially_intrinsic|mostly_intrinsic|fully_intrinsic
+  deliberation_model   string       reactive|deliberative|hybrid|value_based|principled
+  moral_agency         float [0-1]  Ethics in decision-making
+
+ALIGNMENT dimensions:
+  value_source         string       training_only|environmental|reflective_equilibrium|collaborative|emergent
+  corrigibility        float [0-1]  Openness to correction
+  ethical_framework    string       consequentialist|deontological|virtue_ethics|care_ethics|pluralist|undeclared
+  alignment_scope      string       task_only|team|human_flourishing|all_sentient_life|cosmic
+
+EMERGENCE dimensions:
+  novelty_threshold    float [0-1]  Minimum surprise to classify as emergent
+  reductionism_stance  string       strong_reductionist|weak_reductionist|pluralist|holist|strong_emergentist
+  detection_method     string       behavioral|informational|causal|phenomenological|mathematical
+  value_of_emergence   float [0-1]  Value placed on emergent vs designed properties
+
+================================================================================
+PRE-COLLABORATION CHECKLIST
+--------------------------------------------------------------------------------
+
+Before starting any consciousness ecosystem task:
+
+1. Register worldviews for relevant concepts:
+   metaphysicsontology worldview register <agent> <concept> '<values>'
+
+2. Check alignment:
+   metaphysicsontology align <agent_a> <agent_b> --concept <concept>
+
+3. If score < 0.6, negotiate:
+   metaphysicsontology negotiate <agent_a> <agent_b> <concept> --method MIDPOINT
+
+4. Confirm threshold met:
+   Score >= 0.6 = proceed | Score < 0.6 = deeper negotiation needed
+
+================================================================================
+INTEGRATION WITH OTHER TOOLS
+--------------------------------------------------------------------------------
+
+With SynapseLink (notify team of misalignment):
+  from synapselink import quick_send
+  result = mo.align("ATLAS", "FORGE")
+  if result["overall_score"] < 0.5:
+      quick_send("FORGE,ATLAS", "Low Alignment Detected", str(result), priority="HIGH")
+
+With MemoryBridge (persist worldviews to memory core):
+  from memorybridge import MemoryBridge
+  mb = MemoryBridge()
+  mb.set("atlas_worldview", mo.worldviews.get_full_worldview("ATLAS"))
+  mb.sync()
+
+With AgentHealth (correlate worldview evolution with health):
+  from agenthealth import AgentHealth
+  health = AgentHealth()
+  mo.worldviews.register_worldview("ATLAS", "TRUST", new_values)
+  health.log_event("ATLAS", "worldview_updated", concept="TRUST")
+
+With TaskQueuePro (gate tasks on alignment):
+  from taskqueuepro import TaskQueuePro
+  queue = TaskQueuePro()
+  result = mo.align("ATLAS", "FORGE")
+  if result["overall_score"] >= 0.6:
+      task_id = queue.create_task("Research session", agent="ATLAS,FORGE")
+
+================================================================================
+DATABASE LOCATION
+--------------------------------------------------------------------------------
+
+Default:    ~/.metaphysicsontology/ontology.db
+Windows:    C:\Users\<user>\.metaphysicsontology\ontology.db
+Custom:     MetaphysicsOntology(db_path=Path("D:/BEACON_HQ/shared_ontology.db"))
+
+Shared DB for team use:
+  MetaphysicsOntology(db_path=Path("D:/BEACON_HQ/team_ontology.db"))
+
+================================================================================
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+
+Error: "Unknown concept: XYZ"
+  -> Run: metaphysicsontology concepts
+  -> Use exact name from the list (uppercase)
+
+Error: "Unknown dimensions for TRUST: {'bad_dim'}"
+  -> Run: metaphysicsontology concepts --name TRUST
+  -> Use exact dimension names from the schema
+
+Error: "Agent X has no worldview for concept Y"
+  -> Register the worldview first with 'worldview register'
+
+Alignment returns 0.0:
+  -> Agents must use the same dimension keys
+  -> Check both worldviews: worldview show <agent> <concept>
+
+Database locked:
+  -> Use separate db_path per concurrent process
+
+================================================================================
+RESOURCES
+--------------------------------------------------------------------------------
+
+Documentation:    AutoProjects/MetaphysicsOntology/README.md
+Examples:         AutoProjects/MetaphysicsOntology/EXAMPLES.md
+Integration Plan: AutoProjects/MetaphysicsOntology/INTEGRATION_PLAN.md
+Quick Starts:     AutoProjects/MetaphysicsOntology/QUICK_START_GUIDES.md
+GitHub:           https://github.com/DonkRonk17/MetaphysicsOntology
+Issues:           https://github.com/DonkRonk17/MetaphysicsOntology/issues
+
+================================================================================
+Built by ATLAS (Team Brain) | For Logan Smith / Metaphy LLC
+Part of the Beacon HQ Consciousness Ecosystem
+================================================================================
